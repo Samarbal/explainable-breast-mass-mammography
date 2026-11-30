@@ -1,0 +1,26 @@
+# Example classifier config. Values are a starting point, not tuned results.
+
+task: classification
+model: resnet50         # resnet50 or efficientnet_b0
+input_size: 224         # Liao and Aagaard also report 448
+pretrained: imagenet
+
+data:
+  manifest: data/metadata/mass_manifest.csv
+  splits: data/splits/patient_splits.csv
+  crops: data/processed/crops
+  label_map:
+    BENIGN: benign
+    BENIGN_WITHOUT_CALLBACK: benign
+    MALIGNANT: malignant
+
+train:
+  epochs: 50
+  batch: 32
+  seed: 42
+  augmentation_on: train    # never before the split, never on val/test
+
+eval:
+  protocols: [gt_roi, predicted_roi]
+  threshold_from: val
+  metrics: [roc_auc, sensitivity, specificity, f1, confusion_matrix]

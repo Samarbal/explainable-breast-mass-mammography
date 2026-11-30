@@ -1,0 +1,24 @@
+# Example detector config. Values are a starting point, not tuned results.
+
+task: detection
+model: yolov5s          # yolov5n or yolov5s
+imgsz: 640
+clahe: false            # optional preprocessing
+
+data:
+  manifest: data/metadata/mass_manifest.csv
+  splits: data/splits/patient_splits.csv
+  images: data/processed/yolo
+  class_names: [mass]
+
+train:
+  epochs: 100
+  batch: 16
+  seed: 42
+  patience: 20
+  pretrained: true
+
+eval:
+  metrics: [precision, recall, map50]
+  # Published CBIS-DDSM mass reference is around map50 = 0.50.
+  # That is a comparison point, not a target we promise.
